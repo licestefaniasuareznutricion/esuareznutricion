@@ -55,7 +55,8 @@
   }
 
   /* ---------- Sección del plato (500vh sticky) ---------- */
-  #plato { height: 500vh; position: relative; }
+  #plato { height: 500vh; height: 500svh; position: relative; }
+  @media (max-width: 767px) { .ing, #i-plato { filter: none !important; } }
   #stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #FAF8F5; color: var(--ink); }
   #stage h2.serif { color: var(--head, #641B45); }
   .step-text { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; }
@@ -96,7 +97,8 @@
   /* Servicios: día / noche + spotlight */
   .dn-sec { transition: background-color .7s ease, color .7s ease, border-color .7s ease; }
   .dn-sec .svc { transition: opacity .45s ease, filter .45s ease; }
-  .dn-sec ul:has(.svc:hover) .svc:not(:hover), .dn-sec ul:has(.svc.on) .svc:not(.on) { opacity: .22; filter: saturate(.5); }
+  @media (hover: hover) { .dn-sec ul:has(.svc:hover) .svc:not(:hover) { opacity: .22; filter: saturate(.5); } }
+  @media (hover: none) { .dn-sec ul:has(.svc.on) .svc:not(.on) { opacity: .22; filter: saturate(.5); } }
   html { scroll-behavior: smooth; scroll-padding-top: 72px; }
   .btn-ghost { display: inline-flex; align-items: center; gap: .5rem; border: 1.5px solid currentColor; border-radius: 999px; padding: .95rem 1.5rem; font-weight: 600; }
 
@@ -260,9 +262,8 @@
     <div class="grid md:grid-cols-12 gap-6 items-end mb-14 md:mb-20">
       <div class="md:col-span-8">
         <p class="reveal text-[12px] tracking-[.22em] uppercase font-semibold text-bordo mb-5">Especialidades</p>
-        <h2 class="reveal serif leading-[1] tracking-[-.02em] text-[clamp(3.2rem,8vw,7.2rem)]"><em>¿Te suena</em><br>algo de esto?</h2>
+        <h2 class="reveal serif leading-[1] tracking-[-.02em] text-[clamp(3.2rem,8vw,7.2rem)]"><em>¿Te suena</em><br>algo de esto<span style="font-family:&quot;Century Gothic Pan&quot;,sans-serif;font-weight:700">?</span></h2>
       </div>
-      <p class="reveal md:col-span-4 text-[16px] leading-relaxed">No sos la primera persona que llega con estas preguntas. Hace más de 20 años acompaño a pacientes en nutrición clínica, metabólica y promoción de la salud.</p>
     </div>
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
       <div class="reveal pt-6 border-t-[6px] border-bordo">
@@ -667,6 +668,7 @@ document.querySelectorAll("[data-wa]").forEach(a => {
 document.getElementById("year").textContent = new Date().getFullYear();
 
 gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
 const isMobile = window.matchMedia("(max-width: 767px)").matches;
 
 /* ---------- Hero ---------- */
@@ -702,8 +704,8 @@ const tl = gsap.timeline({
     trigger: "#plato",
     start: "top top",
     end: "bottom bottom",
-    scrub: 0.9,
-    snap: { snapTo: "labelsDirectional", duration: { min: .3, max: .8 }, delay: .08, ease: "power1.inOut" },
+    scrub: isMobile ? 0.4 : 0.9,
+    snap: isMobile ? false : { snapTo: "labelsDirectional", duration: { min: .3, max: .8 }, delay: .08, ease: "power1.inOut" },
     onUpdate: self => {
       const i = Math.min(4, Math.floor(self.progress * 4.999));
       dots.forEach((d, n) => d.classList.toggle("on", n === i));
